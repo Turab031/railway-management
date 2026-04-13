@@ -1,0 +1,53 @@
+<p>book-modal works!</p>
+<div class="modal-overlay" (click)="close()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Book Ticket</h2>
+      <button class="modal-close" (click)="close()">✕</button>
+    </div>
+
+    <div class="modal-body" *ngIf="!success">
+      <div class="train-summary">
+        <div class="summary-row">
+          <span class="label">Train</span>
+          <span class="val">{{ train.trainName }} ({{ train.trainNumber }})</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Route</span>
+          <span class="val">{{ train.sourceStation }} → {{ train.destinationStation }}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Departure</span>
+          <span class="val">{{ train.departureTime | date:'medium' }}</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Available Seats</span>
+          <span class="val seats-val">{{ train.availableSeats }}</span>
+        </div>
+      </div>
+
+      <div class="seat-picker">
+        <label>Number of Seats</label>
+        <div class="seat-controls">
+          <button (click)="seatCount = seatCount > 1 ? seatCount - 1 : 1">−</button>
+          <span>{{ seatCount }}</span>
+          <button (click)="seatCount = seatCount < maxSeats ? seatCount + 1 : maxSeats">+</button>
+        </div>
+      </div>
+
+      <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="close()">Cancel</button>
+        <button class="btn-confirm" (click)="confirm()" [disabled]="loading">
+          {{ loading ? 'Booking...' : 'Confirm Booking' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="success-state" *ngIf="success">
+      <div class="success-icon">✓</div>
+      <p>Booking Confirmed!</p>
+    </div>
+  </div>
+</div>

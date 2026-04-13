@@ -1,0 +1,43 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>All Bookings</h1>
+    <p class="page-sub">System-wide booking records</p>
+  </div>
+
+  <div class="loading-state" *ngIf="loading()"><div class="spinner"></div></div>
+
+  <div class="table-container" *ngIf="!loading()">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Train</th>
+          <th>Route</th>
+          <th>Departure</th>
+          <th>Seats</th>
+          <th>Booked On</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of bookings()">
+          <td>{{ b.userName }}</td>
+          <td>
+            <div class="train-name">{{ b.trainName }}</div>
+            <div class="train-number">{{ b.trainNumber }}</div>
+          </td>
+          <td>{{ b.sourceStation }} → {{ b.destinationStation }}</td>
+          <td>{{ b.departureTime | date:'short' }}</td>
+          <td>{{ b.seatCount }}</td>
+          <td>{{ b.bookingDate | date:'shortDate' }}</td>
+          <td>
+            <span class="status-badge" [class.cancelled]="b.status === 'Cancelled'">
+              {{ b.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="bookings().length === 0"><p>No bookings in system</p></div>
+  </div>
+</div>

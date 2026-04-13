@@ -1,0 +1,50 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>My Bookings</h1>
+    <p class="page-sub">All your train reservations</p>
+  </div>
+
+  <div class="loading-state" *ngIf="loading()">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="bookings-list" *ngIf="!loading()">
+    <div class="booking-card" *ngFor="let b of bookings()">
+      <div class="booking-top">
+        <div class="booking-train">
+          <span class="train-name">{{ b.trainName }}</span>
+          <span class="train-number">{{ b.trainNumber }}</span>
+        </div>
+        <span class="status-badge" [class.cancelled]="b.status === 'Cancelled'">
+          {{ b.status }}
+        </span>
+      </div>
+      <div class="booking-route">
+        <span>{{ b.sourceStation }}</span>
+        <span class="arrow">→</span>
+        <span>{{ b.destinationStation }}</span>
+      </div>
+      <div class="booking-meta">
+        <div class="meta-item">
+          <span class="meta-label">Departure</span>
+          <span>{{ b.departureTime | date:'medium' }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Seats</span>
+          <span>{{ b.seatCount }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Booked On</span>
+          <span>{{ b.bookingDate | date:'shortDate' }}</span>
+        </div>
+      </div>
+      <button class="btn-cancel" (click)="cancel(b.id)" *ngIf="b.status === 'Confirmed'">
+        Cancel Booking
+      </button>
+    </div>
+
+    <div class="empty-state" *ngIf="bookings().length === 0">
+      <p>🎫 No bookings yet</p>
+    </div>
+  </div>
+</div>

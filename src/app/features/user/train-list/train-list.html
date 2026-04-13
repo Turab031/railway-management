@@ -1,0 +1,58 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Available Trains</h1>
+    <p class="page-sub">Browse and book your journey</p>
+  </div>
+
+  <div class="loading-state" *ngIf="loading()">
+    <div class="spinner"></div>
+    <p>Loading trains...</p>
+  </div>
+
+  <div class="trains-grid" *ngIf="!loading()">
+    <div class="train-card" *ngFor="let train of trains()">
+      <div class="train-header">
+        <div>
+          <div class="train-name">{{ train.trainName }}</div>
+          <div class="train-number">{{ train.trainNumber }}</div>
+        </div>
+        <span class="seats-badge" [class.low]="train.availableSeats < 10">
+          {{ train.availableSeats }} seats
+        </span>
+      </div>
+
+      <div class="train-route">
+        <div class="station">
+          <div class="station-name">{{ train.sourceStation }}</div>
+          <div class="station-time">{{ train.departureTime | date:'shortTime' }}</div>
+        </div>
+        <div class="route-line">
+          <span>────────🚂────────</span>
+        </div>
+        <div class="station station-right">
+          <div class="station-name">{{ train.destinationStation }}</div>
+          <div class="station-time">{{ train.arrivalTime | date:'shortTime' }}</div>
+        </div>
+      </div>
+
+      <div class="train-footer">
+        <div class="train-meta">
+          <span>Total: {{ train.totalSeats }} seats</span>
+        </div>
+        <button class="btn-book" (click)="openBook(train)" [disabled]="train.availableSeats === 0">
+          {{ train.availableSeats === 0 ? 'Fully Booked' : 'Book Now' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="trains().length === 0">
+      <p>🚉 No trains available</p>
+    </div>
+  </div>
+
+  <app-book-modal
+    *ngIf="selectedTrain()"
+    [train]="selectedTrain()!"
+    (closed)="onModalClosed($event)"
+  />
+</div>

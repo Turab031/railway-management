@@ -1,0 +1,28 @@
+<nav class="navbar" *ngIf="auth.isLoggedIn()">
+  <div class="nav-brand">
+    <span class="brand-icon">🚂</span>
+    <span class="brand-text">RailMS</span>
+  </div>
+
+  <div class="nav-links" [class.open]="menuOpen">
+    <ng-container *ngIf="!auth.isAdmin()">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/trains" routerLinkActive="active">Trains</a>
+      <a routerLink="/search" routerLinkActive="active">Search</a>
+      <a routerLink="/my-bookings" routerLinkActive="active">My Bookings</a>
+    </ng-container>
+    <ng-container *ngIf="auth.isAdmin()">
+      <a routerLink="/admin" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin/trains" routerLinkActive="active">Manage Trains</a>
+      <a routerLink="/admin/bookings" routerLinkActive="active">All Bookings</a>
+    </ng-container>
+  </div>
+
+  <div class="nav-user">
+    <span class="user-name">{{ auth.currentUser()?.fullName }}</span>
+    <span class="role-badge" [class.admin]="auth.isAdmin()">
+      {{ auth.isAdmin() ? 'Admin' : 'User' }}
+    </span>
+    <button class="logout-btn" (click)="auth.logout()">Logout</button>
+  </div>
+</nav>

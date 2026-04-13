@@ -1,0 +1,99 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Manage Trains</h1>
+      <p class="page-sub">Create, edit, and delete trains</p>
+    </div>
+    <button class="btn-primary" (click)="openCreate()">+ Add Train</button>
+  </div>
+
+  <!-- Form Modal -->
+  <div class="modal-overlay" *ngIf="showForm()" (click)="showForm.set(false)">
+    <div class="modal-box wide-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ editId() ? 'Edit Train' : 'New Train' }}</h2>
+        <button class="modal-close" (click)="showForm.set(false)">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Train Number</label>
+            <input type="text" [(ngModel)]="form.trainNumber" placeholder="e.g. 12345" />
+          </div>
+          <div class="form-group">
+            <label>Train Name</label>
+            <input type="text" [(ngModel)]="form.trainName" placeholder="e.g. Rajdhani Express" />
+          </div>
+          <div class="form-group">
+            <label>Source Station</label>
+            <input type="text" [(ngModel)]="form.sourceStation" placeholder="e.g. New Delhi" />
+          </div>
+          <div class="form-group">
+            <label>Destination Station</label>
+            <input type="text" [(ngModel)]="form.destinationStation" placeholder="e.g. Mumbai CST" />
+          </div>
+          <div class="form-group">
+            <label>Departure Time</label>
+            <input type="datetime-local" [(ngModel)]="form.departureTime" />
+          </div>
+          <div class="form-group">
+            <label>Arrival Time</label>
+            <input type="datetime-local" [(ngModel)]="form.arrivalTime" />
+          </div>
+          <div class="form-group">
+            <label>Total Seats</label>
+            <input type="number" [(ngModel)]="form.totalSeats" min="1" />
+          </div>
+        </div>
+        <div class="error-msg" *ngIf="formError">{{ formError }}</div>
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="showForm.set(false)">Cancel</button>
+          <button class="btn-confirm" (click)="save()" [disabled]="formLoading">
+            {{ formLoading ? 'Saving...' : (editId() ? 'Update Train' : 'Create Train') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Train Table -->
+  <div class="loading-state" *ngIf="loading()"><div class="spinner"></div></div>
+
+  <div class="table-container" *ngIf="!loading()">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Train</th>
+          <th>Route</th>
+          <th>Departure</th>
+          <th>Arrival</th>
+          <th>Seats</th>
+          <th>Available</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let train of trains()">
+          <td>
+            <div class="train-name">{{ train.trainName }}</div>
+            <div class="train-number">{{ train.trainNumber }}</div>
+          </td>
+          <td>{{ train.sourceStation }} → {{ train.destinationStation }}</td>
+          <td>{{ train.departureTime | date:'short' }}</td>
+          <td>{{ train.arrivalTime | date:'short' }}</td>
+          <td>{{ train.totalSeats }}</td>
+          <td>
+            <span class="seats-badge" [class.low]="train.availableSeats < 10">
+              {{ train.availableSeats }}
+            </span>
+          </td>
+          <td class="action-cell">
+            <button class="btn-edit" (click)="openEdit(train)">Edit</button>
+            <button class="btn-delete" (click)="delete(train.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="trains().length === 0"><p>No trains found</p></div>
+  </div>
+</div>

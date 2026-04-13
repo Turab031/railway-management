@@ -1,0 +1,42 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Welcome back, {{ auth.currentUser()?.fullName }} 👋</h1>
+    <p class="page-sub">Here's your travel overview</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🚂</div>
+      <div class="stat-val">{{ totalTrains() }}</div>
+      <div class="stat-label">Available Trains</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎫</div>
+      <div class="stat-val">{{ myBookings() }}</div>
+      <div class="stat-label">My Bookings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💺</div>
+      <div class="stat-val">{{ availableSeats() }}</div>
+      <div class="stat-label">Open Seats</div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <a routerLink="/trains" class="action-card">
+        <span class="action-icon">🔍</span>
+        <span>Browse Trains</span>
+      </a>
+      <a routerLink="/search" class="action-card">
+        <span class="action-icon">🗺️</span>
+        <span>Search Route</span>
+      </a>
+      <a routerLink="/my-bookings" class="action-card">
+        <span class="action-icon">📋</span>
+        <span>My Bookings</span>
+      </a>
+    </div>
+  </div>
+</div>

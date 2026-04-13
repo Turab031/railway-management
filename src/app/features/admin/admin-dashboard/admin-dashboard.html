@@ -1,0 +1,43 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p class="page-sub">Railway system overview</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card admin">
+      <div class="stat-icon">🚂</div>
+      <div class="stat-val">{{ totalTrains() }}</div>
+      <div class="stat-label">Total Trains</div>
+    </div>
+    <div class="stat-card admin">
+      <div class="stat-icon">🎫</div>
+      <div class="stat-val">{{ totalBookings() }}</div>
+      <div class="stat-label">Total Bookings</div>
+    </div>
+    <div class="stat-card admin">
+      <div class="stat-icon">💺</div>
+      <div class="stat-val">{{ totalSeats() }}</div>
+      <div class="stat-label">Total Seats</div>
+    </div>
+    <div class="stat-card admin">
+      <div class="stat-icon">✅</div>
+      <div class="stat-val">{{ bookedSeats() }}</div>
+      <div class="stat-label">Booked Seats</div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Admin Actions</h2>
+    <div class="actions-grid">
+      <a routerLink="/admin/trains" class="action-card admin-action">
+        <span class="action-icon">🚂</span>
+        <span>Manage Trains</span>
+      </a>
+      <a routerLink="/admin/bookings" class="action-card admin-action">
+        <span class="action-icon">📋</span>
+        <span>View All Bookings</span>
+      </a>
+    </div>
+  </div>
+</div>

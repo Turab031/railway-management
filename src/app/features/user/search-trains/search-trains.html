@@ -1,0 +1,59 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Search Trains</h1>
+    <p class="page-sub">Find trains by source and destination</p>
+  </div>
+
+  <div class="search-card">
+    <div class="search-row">
+      <div class="form-group">
+        <label>From</label>
+        <input type="text" [(ngModel)]="source" placeholder="Source station" />
+      </div>
+      <div class="swap-icon">⇄</div>
+      <div class="form-group">
+        <label>To</label>
+        <input type="text" [(ngModel)]="destination" placeholder="Destination station" />
+      </div>
+      <button class="btn-search" (click)="search()" [disabled]="loading()">
+        {{ loading() ? 'Searching...' : '🔍 Search' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="trains-grid" *ngIf="searched()">
+    <div class="train-card" *ngFor="let train of results()">
+      <div class="train-header">
+        <div>
+          <div class="train-name">{{ train.trainName }}</div>
+          <div class="train-number">{{ train.trainNumber }}</div>
+        </div>
+        <span class="seats-badge" [class.low]="train.availableSeats < 10">
+          {{ train.availableSeats }} seats
+        </span>
+      </div>
+      <div class="train-route">
+        <div class="station">
+          <div class="station-name">{{ train.sourceStation }}</div>
+          <div class="station-time">{{ train.departureTime | date:'shortTime' }}</div>
+        </div>
+        <div class="route-line"><span>────────🚂────────</span></div>
+        <div class="station station-right">
+          <div class="station-name">{{ train.destinationStation }}</div>
+          <div class="station-time">{{ train.arrivalTime | date:'shortTime' }}</div>
+        </div>
+      </div>
+      <div class="train-footer">
+        <button class="btn-book" (click)="openBook(train)" [disabled]="train.availableSeats === 0">
+          {{ train.availableSeats === 0 ? 'Fully Booked' : 'Book Now' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="results().length === 0">
+      <p>🔍 No trains found for this route</p>
+    </div>
+  </div>
+
+  <app-book-modal *ngIf="selectedTrain()" [train]="selectedTrain()!" (closed)="onModalClosed($event)" />
+</div>
